@@ -1,0 +1,27 @@
+# Raw and derived survey data: fetched with scripts/download_data.py, never committed
+data/*
+!data/README.md
+*.all
+*.kmall
+*.wcd
+*.gsf
+*.part
+
+# Generated outputs (example report is committed explicitly under reports/)
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/*
+!.vscode/settings.json
+.idea/
+Thumbs.db
+.DS_Store
