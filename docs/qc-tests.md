@@ -8,6 +8,9 @@ Data availability: the demo set (Fugro Brasilis FBR20240522, lines 0334–0336) 
 transit with no line overlap. Tests marked **(overlap)** need crosslines or overlapping lines and are
 run on a separate subset once one is identified.
 
+**Implemented** (`src/mbes_qc/qc/`, run with `mbes-qc run`): A1, A2, A3, A4, A5, C1, C2, C3, D2,
+D4, D5, E2, E3, E5. The others are planned.
+
 ## A. Raw data and acquisition
 
 | ID | Test | Method | Pass criterion | Industry counterpart |
@@ -33,7 +36,7 @@ run on a separate subset once one is identified.
 |---|---|---|---|---|
 | C1 | SVP coverage | Profile depth vs. water depth; profile age | Profile reaches ≥ survey depth or extended | Caris, Qinsy |
 | C2 | Surface sound speed | Transducer SV vs. SVP at transducer depth | Δ < 2 m/s | SIS QA |
-| C3 | Refraction artefact ("smile/frown") | Mean depth residual vs. beam angle against a local fitted surface | Outer-beam bias < S-44 TVU | HydrOffice, Caris |
+| C3 | Refraction artefact ("smile/frown") | Each ping detrended with its own across-track line, residuals stacked by beam angle over all pings (seabed curvature averages out, refraction does not) | Bias vs. nadir < ¼ TVU (project-defined) | HydrOffice, Caris |
 
 ## D. Soundings and uncertainty
 
@@ -42,7 +45,7 @@ run on a separate subset once one is identified.
 | D1 | TPU per sounding | Simplified Hare et al. (1995) model: range, angle, attitude, SV, heave, tide | Informational input to D2 | Caris TPU, Qimera |
 | D2 | IHO S-44 TVU per order | `TVU_max = sqrt(a² + (b·d)²)`; share of soundings within limit | ≥ 95 % within limit | QC Tools, Caris |
 | D3 | THU per order | Horizontal TPU vs. S-44 THU limit | ≥ 95 % within limit | QC Tools |
-| D4 | Fliers / spikes | Robust local surface (median + MAD), Laplacian and gaussian-curvature flags | Flagged soundings listed | HydrOffice Flier Finder |
+| D4 | Fliers / spikes | Distance from node median > max(5 σ_node (1.4826·MAD), ¼ TVU); grid-level Laplacian / curvature checks planned | Flagged soundings listed | HydrOffice Flier Finder |
 | D5 | Beam-wise statistics | Depth std and bias per beam number, port vs. starboard | Symmetric, no beam outliers | SIS QA, Beamworx |
 
 ## E. Grid and surface

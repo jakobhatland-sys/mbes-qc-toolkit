@@ -65,15 +65,31 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("info", help="integrity and content summary of .all files")
     i.add_argument("files", nargs="+", type=Path)
-    run = sub.add_parser("run", help="run the QC pipeline on a directory of .all files")
-    run.add_argument("directory")
+    run = sub.add_parser("run", help="run the QC tests on .all files or a directory of them")
+    run.add_argument("inputs", nargs="+", type=Path)
+    run.add_argument("--order", default="2", help="IHO S-44 order: exclusive, special, 1a, 1b, 2 (default 2)")
+    run.add_argument("--cell", type=float, default=50.0, help="grid node size in m (default 50)")
+    run.add_argument("--svp-max-age", type=float, default=24.0, help="max SVP age in hours (default 24)")
+    run.add_argument("--out", type=Path, default=Path("output"), help="output directory")
     a = p.parse_args(argv)
 
     if a.cmd == "info":
         for f in a.files:
             info(f)
         return 0
-    print(f"mbes-qc run: not implemented yet ({a.directory})")
+
+    from .qc import format_table, run_qc, write_json
+
+    paths = [q for i in a.inputs for q in (sorted(i.glob("*.all")) if i.is_dir() else [i])]
+    if not paths:
+        print("no .all files found")
+        return 1
+    r = run_qc(paths, order=a.order, cell=a.cell, svp_max_age_hours=a.svp_max_age)
+    print()
+    print(format_table(r.results))
+    out = a.out / "qc_results.json"
+    write_json(r, out)
+    print(f"\nwritten {out}")
     return 0
 
 
