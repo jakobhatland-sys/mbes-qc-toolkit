@@ -110,7 +110,7 @@ angle, stacked swath curvature relative to nadir, and soundings per 50 m node.*
 | 2. Georeference | Position interpolated to ping time, UTM projection, rotation by heading, transducer depth | **done** |
 | 3. Grid | Binned mean, std and density per node | **done** (CUBE-style uncertainty surface planned) |
 | 4. QC | 14 of ~30 tests: integrity, timing, sensors, SVP, swath curvature, S-44 TVU, flier finder, beam noise, density, holidays, node uncertainty → `qc_results.json` | **in progress** |
-| 5. Report | Jinja2 → PDF survey QC report + `qc_results.json` | planned |
+| 5. Report | PDF survey QC report (reportlab) + `qc_results.json`, `mbes-qc run --report`. Example: [reports/qc_report_FBR20240522.pdf](reports/qc_report_FBR20240522.pdf) | **done** |
 | Reference check | Difference against Fugro's processed grid and GSF | planned |
 
 Known limitations: no tide or dynamic draft correction (negligible at 3 km depth versus the S-44

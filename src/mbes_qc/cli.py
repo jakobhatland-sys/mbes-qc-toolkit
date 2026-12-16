@@ -71,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--cell", type=float, default=50.0, help="grid node size in m (default 50)")
     run.add_argument("--svp-max-age", type=float, default=24.0, help="max SVP age in hours (default 24)")
     run.add_argument("--out", type=Path, default=Path("output"), help="output directory")
+    run.add_argument("--report", action="store_true", help="also write a PDF QC report")
+    run.add_argument("--note", action="append", default=[], help="surveyor's remark for the report (repeatable)")
     a = p.parse_args(argv)
 
     if a.cmd == "info":
@@ -90,6 +92,11 @@ def main(argv: list[str] | None = None) -> int:
     out = a.out / "qc_results.json"
     write_json(r, out)
     print(f"\nwritten {out}")
+    if a.report:
+        from .report import build_report, load_cruise_metadata
+
+        pdf = build_report(r, a.out / "qc_report.pdf", meta=load_cruise_metadata(paths[0].parent), notes=a.note)
+        print(f"written {pdf}")
     return 0
 
 
