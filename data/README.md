@@ -13,7 +13,7 @@ python scripts/download_data.py             # demo subset: lines 0334-0336
 |---|---|
 | Cruise | FBR20240522, *Transit United States* (Gulf of Mexico) |
 | Vessel | Fugro Brasilis |
-| Sonar | Kongsberg EM302 (30 kHz), 432 beams/ping (dual swath) |
+| Sonar | Kongsberg EM302 (30 kHz), 432 soundings per ping |
 | Depth | ~2.8–3.2 km on the demo lines |
 | Archive | NOAA NCEI / IHO DCDB, AWS Open Data bucket `noaa-dcdb-bathymetry-pds` |
 | Path | `mb/ships/fugro_brasilis/FBR20240522/` |

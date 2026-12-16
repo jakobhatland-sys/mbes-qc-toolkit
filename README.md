@@ -14,7 +14,7 @@ independent reference.
 
 | Step | Content | Status |
 |---|---|---|
-| 1. Decode | Own parser for Kongsberg `.all` datagrams (XYZ88, position, attitude, SVP, installation parameters) | planned |
+| 1. Decode | Own parser for Kongsberg `.all` datagrams (XYZ88, position, attitude, SVP, installation parameters), checksum-verified, counts match MB-System `mbinfo` | **done** |
 | 2. Georeference | Soundings from vessel frame to UTM using position, heading and lever arms | planned |
 | 3. Grid | Weighted mean/median + uncertainty surface (depth, std, density) → GeoTIFF | planned |
 | 4. QC | TPU per sounding, IHO S-44 ed. 6 TVU per order, coverage, density, beam-wise bias, outliers | planned |
@@ -47,6 +47,8 @@ py -3.11 -m venv .venv
 pip install -e .[dev]
 python scripts/download_data.py --dry-run
 python scripts/download_data.py
+mbes-qc info data\FBR20240522\multibeam\level_00\FBR20240522_RAW_EM302\0334_20240523_221741_FugroBrasilis.all
+pytest
 ```
 
 See [data/README.md](data/README.md) for source, licence and citation.

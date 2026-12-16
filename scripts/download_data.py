@@ -79,7 +79,7 @@ def download(key: str, size: int, dest: Path) -> None:
             print(f"\r  {target.name}  {done / 1e6:8.1f} / {size / 1e6:.1f} MB", end="", flush=True)
     print()
     if tmp.stat().st_size != size:
-        raise IOError(f"Size mismatch for {key}")
+        raise OSError(f"Size mismatch for {key}")
     tmp.replace(target)
 
 
